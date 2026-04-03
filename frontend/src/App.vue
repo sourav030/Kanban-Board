@@ -3,6 +3,7 @@ import axios from 'axios';
 import { ref, onMounted } from 'vue';
 import draggable from 'vuedraggable';
 import TaskComponent from './components/TaskComponent.vue';
+import AddTask from './components/AddTask.vue';
 
 
 const todo = ref([]);
@@ -54,6 +55,7 @@ onMounted(fetchData);
 </script>
 
 <template>
+  <AddTask @task-add="fetchData"/>
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6 p-8">
 
     <!-- TODO -->
