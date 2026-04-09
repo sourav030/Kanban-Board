@@ -1,65 +1,171 @@
-📋 Interactive Kanban Board
-A full-stack Task Management application featuring a dynamic drag-and-drop interface. This project allows users to manage tasks across different stages with real-time UI synchronization and persistent database updates.
+# Assignment 3 - Interactive Kanban Board
 
-🚀 Features
-Drag-and-Drop Workflow: Move tasks seamlessly between "To Do", "In Progress", and "Done" columns using vuedraggable.
+This is a full-stack task management application with a drag-and-drop Kanban UI.
+Users can create tasks, move them across columns, and persist updates to MongoDB.
 
-Real-time Synchronization: Column headers automatically update task counts as items are moved.
+## Project Structure
 
-State Persistence: Every move triggers a backend update to ensure the task status is saved in MongoDB.
+```
+Assignment3/
+|-- backend/
+|   |-- server.js
+|   |-- seed.js
+|   |-- src/
+|       |-- config/db.js
+|       |-- controller/todoController.js
+|       |-- model/todoModel.js
+|       |-- route/todoRoute.js
+|
+|-- frontend/
+|   |-- src/
+|       |-- App.vue
+|       |-- components/
+|           |-- AddTask.vue
+|           |-- TaskComponent.vue
+|-- README.md
+```
 
-Responsive UI: Clean 3-column layout built with Vue.js and Tailwind CSS.
+## Features
 
-Gemini said
-Here is a clean, professional README.md file tailored for your project. It highlights the tech stack, features, and setup instructions.
+- Create new tasks with title and description.
+- Drag and drop tasks between:
+  - Todo
+  - In Progress
+  - Done
+- Persist status updates in MongoDB.
+- Undo last task movement using Ctrl + Z.
+- Task counts update live by column.
 
-📋 Interactive Kanban Board
-A full-stack Task Management application featuring a dynamic drag-and-drop interface. This project allows users to manage tasks across different stages with real-time UI synchronization and persistent database updates.
+## Tech Stack
 
-🚀 Features
-Drag-and-Drop Workflow: Move tasks seamlessly between "To Do", "In Progress", and "Done" columns using vuedraggable.
+### Frontend
+- Vue 3
+- Vite
+- vuedraggable
+- Axios
+- Tailwind CSS
+- vue3-toastify
 
-Real-time Synchronization: Column headers automatically update task counts as items are moved.
+### Backend
+- Node.js
+- Express
+- MongoDB + Mongoose
+- CORS
+- dotenv
 
-State Persistence: Every move triggers a backend update to ensure the task status is saved in MongoDB.
+## Prerequisites
 
-Responsive UI: Clean 3-column layout built with Vue.js and Tailwind CSS.
+- Node.js (v18 or newer recommended)
+- npm
+- MongoDB Atlas or local MongoDB instance
 
-🛠️ Tech Stack
-Frontend:
+## Environment Variables
 
-Vue.js 3 (Composition API)
+Create a `.env` file in `backend/` with:
 
-Tailwind CSS (Styling)
+```env
+MONGO_URI=your_mongodb_connection_string
+PORT=3000
+```
 
-Vuedraggable (Drag-and-drop logic)
+Notes:
+- `PORT` is optional; backend defaults to `4000` if not provided.
+- Frontend currently calls `http://localhost:3000`, so use `PORT=3000` unless you also update frontend API URLs.
 
-Axios (API Requests)
+## Installation and Run
 
-Backend:
+Open two terminals.
 
-Node.js & Express
+### 1. Backend
 
-MongoDB & Mongoose (Database)
+```bash
+cd backend
+npm install
+npm run dev
+```
 
-Cors (Cross-origin resource sharing)
+Backend runs on:
+- `http://localhost:3000` (if `PORT=3000`)
+- or `http://localhost:4000` (default)
 
-git clone https://github.com/sourav030/Kanban-Board
-cd kanban-board
+### 2. Frontend
 
-Backend Setup
-Navigate to the server folder: cd server
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-Install dependencies: npm install
+Vite will show a local URL, usually:
+- `http://localhost:5173`
 
-Create a .env file and add your MONGO_URI.
+## API Endpoints
 
-Start the server: npm run dev
+Base URL: `/api/v1`
 
+- `POST /api/v1/createtask`
+  - Create a new task
+  - Body:
+    ```json
+    {
+      "name": "Task title",
+      "description": "Task details",
+      "status": "Todo"
+    }
+    ```
 
-Frontend Setup
-Navigate to the client folder: cd client
+- `GET /api/v1/task`
+  - Fetch all tasks
 
-Install dependencies: npm install
+- `PATCH /api/v1/task/:id`
+  - Update task status
+  - Body:
+    ```json
+    {
+      "status": "Progress"
+    }
+    ```
 
-Start the development server: npm run dev
+- `GET /test`
+  - Health check endpoint
+
+## Seed Sample Data
+
+To insert sample tasks:
+
+```bash
+cd backend
+node seed.js
+```
+
+This will clear existing tasks and insert sample data.
+
+## Available Scripts
+
+### Backend (`backend/package.json`)
+- `npm run dev` - Start server with nodemon
+- `npm start` - Start server with node
+
+### Frontend (`frontend/package.json`)
+- `npm run dev` - Start Vite dev server
+- `npm run build` - Build production assets
+- `npm run preview` - Preview production build
+
+## Troubleshooting
+
+- MongoDB connection error:
+  - Verify `MONGO_URI` in `backend/.env`.
+
+- Frontend cannot call backend:
+  - Ensure backend is running.
+  - Ensure backend port matches frontend API URL.
+
+- CORS issues:
+  - Confirm backend starts successfully and `app.use(cors())` is active.
+
+## Future Improvements
+
+- Centralize API base URL in frontend config.
+- Add task edit and delete features.
+- Add form validation and better error handling.
+- Add unit/integration tests.

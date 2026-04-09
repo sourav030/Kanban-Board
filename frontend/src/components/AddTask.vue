@@ -1,14 +1,19 @@
 <script setup>
 import axios from 'axios';
 import { reactive } from 'vue';
-
+import {toast} from 'vue3-toastify'
+import 'vue3-toastify/dist/index.css';
 const emit=defineEmits(['task-add'])
 const data=reactive({
     task:"",
     description:"",
     status:"Todo"
 })
-
+const notify=()=>{
+    toast('Task Add SuccessFull',{
+        autoClose:1000
+    })
+}
 const onsubmit=async()=>{
     try{
         if(!data.task || !data.description){
@@ -16,8 +21,11 @@ const onsubmit=async()=>{
             return;
         }
       const result=await axios.post("http://localhost:3000/api/v1/createTask",{name:data.task,description:data.description})
+      data.task=""
+      data.description=""
       emit('task-add')
-      console.log(result);
+      notify()
+     
     }catch(error){
         console.log(error.message);
     }
